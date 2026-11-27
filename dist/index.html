@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18352f">
+  <title>LexPrep · Semester III</title>
+  <meta name="description" content="High-yield 15-mark answer studio for Second Year LL.B. Semester III.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">§</span><span>LexPrep</span></a>
+    <div class="top-actions">
+      <button class="ghost" id="focusBtn" aria-pressed="false">Focus mode</button>
+      <button class="ghost icon" id="themeBtn" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SECOND YEAR LL.B. · SEMESTER III</p>
+        <h1>Write answers that<br><em>earn the margin notes.</em></h1>
+        <p class="lede">Forty recurring long questions, reorganised into write-ready 15-mark answers: synopsis first, authority where it matters, illustration, and a clean conclusion.</p>
+        <div class="hero-actions">
+          <button class="primary" id="startBtn">Start highest priority <span>→</span></button>
+          <button class="secondary" id="randomBtn">Surprise me</button>
+        </div>
+      </div>
+      <aside class="exam-card">
+        <div class="exam-kicker">THE 15-MARK RHYTHM</div>
+        <div class="clock"><span>35</span><small>MINUTES</small></div>
+        <ol>
+          <li><b>3 min</b><span>Map synopsis</span></li>
+          <li><b>27 min</b><span>Write structured answer</span></li>
+          <li><b>5 min</b><span>Underline + review</span></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search topic, section or case…"></div>
+        <nav id="subjects" aria-label="Subjects"></nav>
+        <div class="progress-card">
+          <div><span>Your reading</span><strong id="progressLabel">0 / 40</strong></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+          <small>Saved on this device</small>
+        </div>
+      </aside>
+
+      <section class="library">
+        <div class="library-head">
+          <div><p class="eyebrow">ANSWER LIBRARY</p><h2 id="sectionTitle">High-yield first</h2></div>
+          <div class="filter-row">
+            <button class="chip active" data-priority="all">All</button>
+            <button class="chip" data-priority="1">Priority 1</button>
+            <button class="chip" data-priority="2">Priority 2</button>
+            <button class="chip" data-priority="3">Priority 3</button>
+          </div>
+        </div>
+        <div id="questionGrid" class="question-grid"></div>
+        <div id="empty" class="empty" hidden>No matching question. Try a broader term.</div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="reader">
+    <button class="close" id="closeReader" aria-label="Close">×</button>
+    <div class="reader-shell">
+      <aside class="reader-rail">
+        <p class="eyebrow" id="readerSubject"></p>
+        <h3 id="readerShort"></h3>
+        <nav id="readerNav"></nav>
+        <button id="markRead" class="mark-btn">Mark as studied</button>
+      </aside>
+      <article id="answer"></article>
+    </div>
+  </dialog>
+
+  <template id="cardTemplate">
+    <article class="q-card" tabindex="0">
+      <div class="q-meta"><span class="priority"></span><span class="frequency"></span></div>
+      <h3></h3><p></p>
+      <div class="q-foot"><span class="subject-dot"></span><span class="read-time"></span><span class="arrow">↗</span></div>
+    </article>
+  </template>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
