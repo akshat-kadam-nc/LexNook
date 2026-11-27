@@ -12,14 +12,14 @@ function render(){
   grid.innerHTML=""; const list=filtered().sort((a,b)=>a.priority-b.priority||parseInt(b.frequency)-parseInt(a.frequency));
   $("#sectionTitle").textContent=state.subject==='all'?"High-yield first":SUBJECTS[state.subject].name;
   $("#empty").hidden=!!list.length;
-  list.forEach(a=>{const n=tpl.content.firstElementChild.cloneNode(true);n.dataset.id=a.id;n.querySelector('.priority').textContent=`Priority ${a.priority}`;n.querySelector('.frequency').textContent=`${a.frequency} papers`;n.querySelector('h3').textContent=a.short;n.querySelector('p').textContent=a.title;n.querySelector('.read-time').textContent=state.read.has(a.id)?'Studied ✓':'12–15 min';n.addEventListener('click',()=>openAnswer(a));n.addEventListener('keydown',e=>{if(e.key==='Enter')openAnswer(a)});grid.append(n)});updateProgress();
+  list.forEach(a=>{const n=tpl.content.firstElementChild.cloneNode(true);n.dataset.id=a.id;n.querySelector('.priority').textContent=`Priority ${a.priority}`;n.querySelector('.frequency').textContent=`${a.frequency} papers`;n.querySelector('h3').textContent=a.short;n.querySelector('p').textContent=a.title;n.querySelector('.read-time').textContent=state.read.has(a.id)?'Studied ✓':a.subject==='jurisprudence'?'20–25 min':'12–15 min';n.addEventListener('click',()=>openAnswer(a));n.addEventListener('keydown',e=>{if(e.key==='Enter')openAnswer(a)});grid.append(n)});updateProgress();
 }
 function openAnswer(a){
   $("#readerSubject").textContent=SUBJECTS[a.subject].name+` · Priority ${a.priority} · ${a.frequency}`;$("#readerShort").textContent=a.short;
-  const sections=["Synopsis","Introduction",...a.body.map(x=>x.heading),"Leading authorities","Illustration","Conclusion"];
+  const sections=ANSWER_SECTIONS[a.id]||["Synopsis","Introduction",...a.body.map(x=>x.heading),"Leading authorities","Illustration","Conclusion"];
   $("#readerNav").innerHTML=sections.map((x,i)=>`<span><small>${String(i+1).padStart(2,'0')}</small>${x}</span>`).join('');
   const pdf=`pdfs/answer-${String(a.id).padStart(2,'0')}.pdf`;
-  $("#pageImages").innerHTML=[1,2].map(i=>`<img class="paper-shadow" src="pages/answer-${String(a.id).padStart(2,'0')}-${i}.png" alt="${a.short}, page ${i}" loading="${i===1?'eager':'lazy'}">`).join('');
+  $("#pageImages").innerHTML=Array.from({length:PAGE_COUNTS[a.id]||2},(_,n)=>n+1).map(i=>`<img class="paper-shadow" src="pages/answer-${String(a.id).padStart(2,'0')}-${i}.png" alt="${a.short}, page ${i}" loading="${i===1?'eager':'lazy'}">`).join('');
   $("#downloadPdf").href=pdf;$("#downloadPdf").download=`LexNook-${a.short.replace(/[^a-z0-9]+/gi,'-')}.pdf`;
   $("#openPdf").href=pdf;
   const mark=$("#markRead");mark.dataset.id=a.id;mark.classList.toggle('done',state.read.has(a.id));mark.textContent=state.read.has(a.id)?'Studied ✓':'Mark as studied';reader.showModal();reader.scrollTop=0;
