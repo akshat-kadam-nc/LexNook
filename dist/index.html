@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="book.css">
 </head>
 <body>
   <header class="topbar">
@@ -24,10 +25,10 @@
     <section class="hero">
       <div>
         <p class="eyebrow">SECOND YEAR LL.B. · SEMESTER III</p>
-        <h1>Write answers that<br><em>earn the margin notes.</em></h1>
-        <p class="lede">Forty recurring long questions, reorganised into write-ready 15-mark answers: synopsis first, authority where it matters, illustration, and a clean conclusion.</p>
+        <h1>The answer book.</h1>
+        <p class="lede">Forty recurring long questions. Each opens as an exam-style answer booklet with a synopsis, authorities and illustration.</p>
         <div class="hero-actions">
-          <button class="primary" id="startBtn">Start highest priority <span>→</span></button>
+          <button class="primary" id="startBtn">Open an answer <span>→</span></button>
           <button class="secondary" id="randomBtn">Surprise me</button>
         </div>
       </div>
@@ -71,14 +72,16 @@
 
   <dialog id="reader">
     <button class="close" id="closeReader" aria-label="Close">×</button>
+    <div class="reader-toolbar">
+      <div><span class="eyebrow" id="readerSubject"></span><strong id="readerShort"></strong></div>
+      <div class="reader-actions"><button id="markRead" class="mark-btn">Mark as studied</button><a id="downloadPdf" download>Download PDF ↓</a><a id="openPdf" target="_blank" rel="noopener">Open PDF ↗</a></div>
+    </div>
     <div class="reader-shell">
       <aside class="reader-rail">
-        <p class="eyebrow" id="readerSubject"></p>
-        <h3 id="readerShort"></h3>
+        <p class="eyebrow">CONTENTS</p>
         <nav id="readerNav"></nav>
-        <button id="markRead" class="mark-btn">Mark as studied</button>
       </aside>
-      <article id="answer"></article>
+      <div class="pdf-stage"><div id="pageImages" aria-label="Exam-style answer pages"></div><p class="pdf-help">These are the pages of the downloadable PDF.</p></div>
     </div>
   </dialog>
 
